@@ -11,7 +11,7 @@ TrailMate is a multi-turn AI chatbot that helps off-roaders plan trips tailored 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/trailmate.git
+git clone https://github.com/Jrod133/trailmate.git
 cd trailmate
 ```
 
@@ -89,5 +89,3 @@ trailmate/
 └── eval/
     └── eval.py             # Eval script with 10 test cases
 ```
-# trailmate
-# trailmate
