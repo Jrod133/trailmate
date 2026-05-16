@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrailMate — AI Off-Road Trip Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">⛰</span>
+      <span class="logo-text">TRAIL<em>MATE</em></span>
+    </div>
+    <div class="tagline">AI-Powered Off-Road Trip Planner</div>
+    <button class="reset-btn" id="resetBtn" title="Start over">↺ New Trip</button>
+  </header>
+
+  <main class="main-layout">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">What I'll Ask You</h3>
+        <ul class="checklist" id="checklist">
+          <li data-field="vehicle">🚙 Vehicle &amp; mods</li>
+          <li data-field="experience">🎯 Experience level</li>
+          <li data-field="region">📍 Destination region</li>
+          <li data-field="days">📅 Trip duration</li>
+          <li data-field="group">👥 Group size</li>
+          <li data-field="gear">🪝 Recovery gear</li>
+        </ul>
+      </div>
+      <div class="sidebar-card tips-card">
+        <h3 class="sidebar-title">Tips</h3>
+        <p>Be specific about your rig — a stock RAV4 and a built Land Cruiser need very different routes.</p>
+        <p>Mention any mods: lift height, locker type, tire size, skid plates.</p>
+        <p>Recovery gear can make the difference between a fun trip and a rescue call.</p>
+      </div>
+    </aside>
+
+    <section class="chat-section">
+      <div class="chat-window" id="chatWindow">
+        <div class="welcome-message">
+          <div class="bot-bubble intro-bubble">
+            <div class="bubble-avatar">TM</div>
+            <div class="bubble-content">
+              <p>Hey, welcome to <strong>TrailMate</strong>! I'm here to help you plan a safe and epic off-road trip matched to your rig and skill level.</p>
+              <p>Let's start simple — <strong>what are you driving, and how long have you been wheeling?</strong> Include any mods if you have them (lift kit, lockers, skid plates, tire size, etc.).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <textarea
+          id="userInput"
+          placeholder="Describe your vehicle and experience level…"
+          rows="1"
+          maxlength="1000"
+        ></textarea>
+        <button class="send-btn" id="sendBtn">
+          <span class="send-label">SEND</span>
+          <span class="send-arrow">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Trip Plan Modal -->
+  <div class="plan-overlay" id="planOverlay" hidden>
+    <div class="plan-modal">
+      <button class="plan-close" id="planClose">✕</button>
+      <div class="plan-header">
+        <div class="plan-badge">TRIP PLAN READY</div>
+        <h2 class="plan-route" id="planRoute"></h2>
+        <div class="plan-meta" id="planMeta"></div>
+      </div>
+      <div class="plan-body">
+        <div class="plan-col">
+          <div class="plan-section">
+            <h4>Difficulty</h4>
+            <div class="difficulty-badge" id="planDifficulty"></div>
+          </div>
+          <div class="plan-section">
+            <h4>Rig Notes</h4>
+            <p id="planRigNotes"></p>
+          </div>
+          <div class="plan-section">
+            <h4>Required Clearance</h4>
+            <p id="planClearance"></p>
+          </div>
+        </div>
+        <div class="plan-col">
+          <div class="plan-section">
+            <h4>Gear Checklist</h4>
+            <ul id="planGear"></ul>
+          </div>
+          <div class="plan-section warnings-section">
+            <h4>⚠ Safety Warnings</h4>
+            <ul id="planWarnings"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="plan-footer">
+        <button class="plan-new-btn" id="planNewTrip">Plan Another Trip ↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
